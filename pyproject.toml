@@ -1,5 +1,5 @@
 [project]
-name = "datu-core"
+name = "iflow-mcp_Datuanalytics-datu-core"
 dynamic = ["version"]
 description = "LLM-Driven Data Transformations"
 readme = "README.md"
@@ -96,6 +96,7 @@ name = "Datu"
 email = "hello@datu.fi"
 
 [project.scripts]
+datu-mcp = "datu.mcp.tools.sql_generator:main"
 datu = "datu.main:start_app"
 
 [tool.hatch.metadata]

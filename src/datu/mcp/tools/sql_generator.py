@@ -11,6 +11,13 @@ from datu.app_config import get_app_settings, get_logger
 from datu.base.chat_schema import ChatMessage, ChatRequest
 from datu.services.sql_generator.core import generate_sql_core
 
+# Redirect telemetry logs to stderr to avoid interfering with MCP communication
+import logging
+import sys
+mcp_use_logger = logging.getLogger("mcp_use.telemetry.telemetry")
+mcp_use_logger.setLevel(logging.WARNING)
+
+
 logger = get_logger(__name__)
 mcp = FastMCP("SQL Generator")
 settings = get_app_settings()
